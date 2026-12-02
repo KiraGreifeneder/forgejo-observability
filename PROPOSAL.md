@@ -6,8 +6,7 @@ Because that endpoint does not expose request latency or error rates, we route a
 We complement both with Kubernetes-level metrics (kube-state-metrics, cAdvisor, node-exporter) and blackbox probes for HTTP and SSH reachability.
 Dashboards, scrape configuration and alert rules are versioned in the repository and deployed reproducibly. 
 In the live demo we inject controlled failures into the running system and show detection (alert firing), diagnosis (dashboard signal) and recovery.
-
-We do not implement Forgejo or any exporter ourselves. The project is about operating and observing a real service with cloud-native tooling.
+We do not implement an exporter ourselves. The project is about operating and observing a real service with cloud-native tooling.
 
 ## Goals
 
@@ -19,10 +18,10 @@ We do not implement Forgejo or any exporter ourselves. The project is about oper
 - G6: Define SLOs for the Forgejo web/API path and visualize them (SLI, target, error budget) in Grafana
 
 **Out of scope:**
-- Implementing or modifying Forgejo itself, or writing a custom exporter.
+- Modifying Forgejo, implementing another service from scratch, or writing a custom exporter.
 - Distributed tracing (e.g. OpenTelemetry/Jaeger). Request-level visibility comes from ingress metrics, not from traces inside Forgejo.
 - Request metrics for git-over-SSH. SSH traffic bypasses the HTTP ingress, so we cover it with availability probes only.
-- Managed cloud deployment (the cluster runs locally in Docker)
+- Managed cloud deployment (the cluster runs locally)
 
 ## Service Level Objectives
 
@@ -77,7 +76,7 @@ flowchart LR
 | Concern                   | Choice                                                                                        | Reason                                                                                                                       |
 | ------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Local cluster             | k3d (k3s in Docker), config in `k3d-config.yaml`                                              | Starts in seconds, supports multi-node, ships a default StorageClass                                                         |
-| Packaging                 | Helm for third-party software, with versions pinned in the repository                         | Charts are the standard distribution format for kube-prometheus-s                                                            |
+| Packaging                 | Helm for third-party software, with versions pinned in the repository                         | Charts are the standard distribution format for kube-prometheus-stack                                                        |
 | Monitoring stack          | kube-prometheus-stack (Prometheus Operator, Alertmanager, Grafana, kube-state-metrics)        | Operator model gives declarative scrape and rule management                                                                  |
 | Application               | Forgejo (official Helm chart) with PostgreSQL                                                 | Real stateful workload with a native metrics endpoint                                                                        |
 | Probing                   | prometheus-blackbox-exporter                                                                  | External availability signal for HTTP and SSH                                                                                |
@@ -90,15 +89,15 @@ flowchart LR
 | Dec 9  | Forgejo running on cluster, metrics scraped   |
 | Dec 16 | Dashboards + alert rules                      |
 | Dec 23 | Failure scenarios scripted                    |
-| Jan 3  | README, instructions verified from clean checkout |
+| Jan 3  | README, project verified from clean checkout  |
 | Jan 6  | Final submission                              |
 | Jan 13 | Final presentation                            |
 
 ## Responsibilities
 
-| Member                   | Matr-Nr   | Work package                                                   |
-| ------------------------ | --------- | -------------------------------------------------------------- |
-| Kira Lin-Lee Greifeneder | k12242829 | Cluster + Forgejo deployment                                   |
-| Imanuel Leibovitz        | k12312104 | Prometheus, exporters, alert rules                             |
-| Igor Medi©               | k12342318 | Grafana dashboards, SLO definitions and SLO dashboard          |
-| Elias Reiner             | k11908761 | Load/failure scripts, README instructions for reproducibility  |
+| Member                   | Matr-Nr   | Work package                                          |
+| ------------------------ | --------- | ----------------------------------------------------- |
+| Kira Lin-Lee Greifeneder | k12242829 | Cluster + Forgejo deployment                          |
+| Imanuel Leibovitz        | k12312104 | Prometheus, exporters, alert rules                    |
+| Igor Medić               | k12342318 | Grafana dashboards, SLO definitions and SLO dashboard         |
+| Elias Reiner             | k11908761 | Load/failure scripts, README instructions for reproducibility |
