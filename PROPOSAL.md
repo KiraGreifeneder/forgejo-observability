@@ -90,15 +90,15 @@ flowchart LR
 | Dec 9  | Forgejo running on cluster, metrics scraped   |
 | Dec 16 | Dashboards + alert rules                      |
 | Dec 23 | Failure scenarios scripted                    |
-| Jan 3  | README, tutorial verified from clean checkout |
+| Jan 3  | README, instructions verified from clean checkout |
 | Jan 6  | Final submission                              |
 | Jan 13 | Final presentation                            |
 
 ## Responsibilities
 
-| Member                   | Matr-Nr   | Work package                                          |
-| ------------------------ | --------- | ----------------------------------------------------- |
-| Kira Lin-Lee Greifeneder | k12242829 | Cluster + Forgejo deployment                          |
-| Imanuel Leibovitz        | k12312104 | Prometheus, exporters, alert rules                    |
-| Igor Medi©               | k12342318 | Grafana dashboards, SLO definitions and SLO dashboard |
-| Elias Reiner             | k11908761 | Load/failure scripts, README tutorial                 |
+| Member                   | Matr-Nr   | Work package                                                   |
+| ------------------------ | --------- | -------------------------------------------------------------- |
+| Kira Lin-Lee Greifeneder | k12242829 | Cluster + Forgejo deployment                                   |
+| Imanuel Leibovitz        | k12312104 | Prometheus, exporters, alert rules                             |
+| Igor Medi©               | k12342318 | Grafana dashboards, SLO definitions and SLO dashboard          |
+| Elias Reiner             | k11908761 | Load/failure scripts, README instructions for reproducibility  |
